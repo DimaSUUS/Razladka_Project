@@ -1,0 +1,21 @@
+# ---------- Core runtime (pinned for reproducibility) ----------
+numpy==2.3.5
+pandas==2.2.3
+requests==2.32.5
+statsmodels==0.14.6
+matplotlib==3.10.8
+
+# ---------- Optional: external data sources ----------
+# Сетевые источники отключены в тестах; ставьте по необходимости.
+# yfinance==0.2.65        # SPY, AAPL, BTC-USD и др.
+# holidays==0.87          # календарные признаки для FX/equities
+
+# ---------- Optional: accelerated detectors ----------
+# По умолчанию используется собственный DP fallback — без внешних зависимостей.
+# Если нужен PELT на Rust:
+#   rustures>=0.1.0       # собственный API, НЕ drop-in для ruptures
+#   ruptures-rs==1.1.9    # legacy, только если нужен именно его API
+
+# ---------- NN training (см. requirements-nn.txt) ----------
+# torch — тяжёлая (~200 MB) и платформозависимая; устанавливается отдельно.
+# Инструкции: README.md → "Обучение нейросети"

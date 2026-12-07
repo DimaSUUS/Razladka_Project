@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Рынок валют — точки разладки</title>
+<script>__PLOTLY_JS__</script>
+<style>
+  :root {
+    --abyss: #12051c;
+    --plum: #3a145c;
+    --magenta: #d4548a;
+    --amber: #e8943a;
+    --gold: #f0c36a;
+    --cream: #f6e6c4;
+    --mist: #d7c4e2;
+    --line: rgba(240, 195, 106, 0.28);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    color: var(--cream);
+    font-family: "Segoe UI", sans-serif;
+    background:
+      radial-gradient(1200px 500px at 80% -10%, rgba(232, 148, 58, 0.28), transparent 55%),
+      radial-gradient(900px 600px at 0% 20%, rgba(212, 84, 138, 0.22), transparent 50%),
+      linear-gradient(180deg, #2a0840 0%, var(--abyss) 42%, #0c0414 100%);
+  }
+  a { color: var(--gold); }
+  header.top {
+    position: sticky; top: 0; z-index: 2;
+    display: flex; gap: 18px; align-items: center; flex-wrap: wrap;
+    padding: 12px 28px;
+    background: rgba(18, 5, 28, 0.86);
+    border-bottom: 1px solid var(--line);
+    backdrop-filter: blur(8px);
+  }
+  header.top strong { letter-spacing: 0.04em; }
+  header.top nav a { color: var(--mist); text-decoration: none; margin-right: 14px; font-size: 14px; }
+  main { max-width: 1080px; margin: 0 auto; padding: 28px 22px 64px; }
+  h1 { font-weight: 560; font-size: 40px; line-height: 1.15; margin: 18px 0 12px; }
+  h2 { font-size: 26px; margin: 36px 0 10px; }
+  p, li { color: var(--mist); line-height: 1.55; }
+  .lede { font-size: 18px; max-width: 720px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 18px; }
+  .card {
+    background: rgba(58, 20, 92, 0.45);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 14px 16px;
+  }
+  .card b { display: block; color: var(--gold); font-size: 22px; margin-bottom: 4px; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0 8px; font-size: 14px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+  th { color: var(--gold); font-weight: 600; }
+  #series {
+    display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0;
+  }
+  button {
+    background: transparent;
+    color: var(--cream);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 6px 12px;
+    cursor: pointer;
+  }
+  button.on { background: var(--amber); color: #2a1408; border-color: var(--amber); }
+  #price, #tension { height: 380px; width: 100%; }
+  #note { min-height: 3.2em; }
+  .opinion {
+    margin-top: 8px;
+    padding: 12px 14px;
+    border-left: 3px solid var(--amber);
+    background: rgba(232, 148, 58, 0.08);
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <strong>Рынок валют</strong>
+  <nav>
+    <a href="#task">Задача</a>
+    <a href="#result">Что вышло</a>
+    <a href="#charts">Графики</a>
+    <a href="#tension-note">Напряжение</a>
+  </nav>
+</header>
+<main>
+  <p class="lede">Детектор показывает, где режим уже сломался. Дата следующей точки по прошлым ценам не читается.</p>
+  <h1>Точки разладки</h1>
+  <p>Проект начинался с конкретной ставки: назвать пятидневку, в которую попадёт следующая смена режима, и попадать в неё примерно в девяти случаях из десяти. Трейдер ждёт эти пять дней, а не «когда-нибудь в ближайшие два месяца».</p>
+
+  <section id="task">
+    <h2>В чём задача</h2>
+    <p>Точка разладки — день, после которого среднее или разброс хода уже другие. Экономисты (Bai, Perron) находят такие дни по всей известной истории. Это датировка прошлого. Прогноз — другой вопрос: в какой будущей пятидневке режим сломается в следующий раз.</p>
+    <div class="grid">
+      <div class="card"><b>Прошлое</b>Детектор отмечает смену режима на уже прошедшем ряде.</div>
+      <div class="card"><b>Пять дней</b>Именно такая ячейка была целью прогноза, не окно в 60 дней.</div>
+      <div class="card"><b>Честная проверка</b>Модель учится на ранних годах и проверяется на более поздних точках.</div>
+    </div>
+  </section>
+
+  <section id="result">
+    <h2>С чем проект столкнулся</h2>
+    <p>Тысячи окон в обучающей выборке были копиями одних и тех же точек. Независимых разладок десятки, не тысячи. В котировке до шока нет даты этого шока. Ставка ЦБ и доходность американских облигаций, известные накануне, срок тоже не сдвинули.</p>
+    <table>
+      <thead><tr><th>Попытка</th><th>Точная пятидневка</th><th>С чем сравнивали</th></tr></thead>
+      <tbody>
+        <tr><td>Нейросеть по окну цены</td><td>около 3%</td><td>константа «дни 1–5» даёт около 5%</td></tr>
+        <tr><td>CatBoost по самим точкам</td><td>2.6%</td><td>константа 2.8%, ошибка по дням хуже</td></tr>
+        <tr><td>15 валют и ставки</td><td>2.8%</td><td>константа «около 90 дней» — те же 2.8% и 45 дней</td></tr>
+        <tr><td>Знак хода USD/RUB на 5 дней</td><td>56% против 51%</td><td>по годам перевес не держится</td></tr>
+        <tr><td>Сеть по графику напряжения</td><td>0.2%</td><td>константа «дни 1–5» даёт 5%, ошибка 118 дней против 60</td></tr>
+      </tbody>
+    </table>
+    <p>Пять типов тренда (импульс, дрейф, боковик) сеть сводит к ответу «боковик» и проигрывает правилу «всегда боковик».</p>
+  </section>
+
+  <section id="charts">
+    <h2>Ряды и уже найденные точки</h2>
+    <p>Красные ромбы — дни, где детектор увидел смену режима. Янтарная полоса справа от последнего дня — мнение сети по графику напряжения: какую пятидневку она называет следующей. Это мнение, не факт.</p>
+    <div id="series"></div>
+    <div id="price"></div>
+    <div id="tension"></div>
+    <p id="note"></p>
+    <div class="opinion" id="opinion"></div>
+  </section>
+
+  <section id="tension-note">
+    <h2>График напряжения</h2>
+    <p>Напряжение — доля последних 20 сессий, в которых дневной ход был больше двух обычных отклонений этого ряда. Шкала от 0 до 1. Пачка шоков поднимает линию. Часто это и есть сама разладка или её край, поэтому линия вспыхивает на точке, а не за недели до неё.</p>
+    <p id="tension-score">Сеть смотрит на последние 40 значений этой линии и называет пятидневку. Цифра проверки подставится после расчёта.</p>
+  </section>
+</main>
+<script>
+const SERIES = __SERIES__;
+const OPINION = __OPINION__;
+const axisStyle = {
+  gridcolor: "rgba(240,195,106,0.15)",
+  zeroline: false,
+  automargin: false
+};
+const layoutBase = {
+  paper_bgcolor: "rgba(0,0,0,0)",
+  plot_bgcolor: "rgba(0,0,0,0)",
+  font: { color: "#f6e6c4", family: "Segoe UI, sans-serif" },
+  margin: { l: 72, r: 24, t: 52, b: 48 },
+  xaxis: axisStyle,
+  yaxis: axisStyle,
+  legend: { orientation: "h", y: 1.08, yanchor: "bottom", x: 0, xanchor: "left" },
+  height: 380
+};
+function addDays(iso, days) {
+  const d = new Date(iso + "T00:00:00Z");
+  d.setUTCDate(d.getUTCDate() + days);
+  return d.toISOString().slice(0, 10);
+}
+function show(id) {
+  const s = SERIES.find(x => x.id === id);
+  document.querySelectorAll("#series button").forEach(b => b.classList.toggle("on", b.dataset.id === id));
+  const call = (OPINION.series || {})[id];
+  const shapes = [];
+  let opinionText = "По этому ряду сеть мнение не оставила.";
+  if (call && call.named) {
+    shapes.push({
+      type: "rect", xref: "x", yref: "paper",
+      x0: addDays(call.as_of, call.day_lo), x1: addDays(call.as_of, call.day_hi),
+      y0: 0, y1: 1,
+      fillcolor: "rgba(232,148,58,0.28)", line: { width: 0 }
+    });
+    opinionText = "Сеть называет дни " + call.day_lo + "–" + call.day_hi +
+      " после " + call.as_of + ". Доля вероятности у этой ячейки " +
+      Math.round(call.confidence * 100) + "%.";
+  } else if (call) {
+    opinionText = "На " + call.as_of + " сеть не называет точку в ближайшие 180 дней.";
+  }
+  const xEnd = (call && call.named) ? addDays(call.as_of, call.day_hi) : s.dates[s.dates.length - 1];
+  const xaxis = Object.assign({}, axisStyle, { range: [s.dates[0], xEnd] });
+  const shared = Object.assign({}, layoutBase, { xaxis: xaxis, shapes: shapes });
+  Plotly.react("price", [
+    { x: s.dates, y: s.value, type: "scatter", mode: "lines", name: "ряд",
+      line: { color: "#f0c36a", width: 1.5 } },
+    { x: s.cp, y: s.cp_y, type: "scatter", mode: "markers", name: "разладка",
+      marker: { color: "#d4548a", size: 10, symbol: "diamond", line: { color: "#f6e6c4", width: 1 } } }
+  ], Object.assign({ title: s.id }, shared), { displaylogo: false, responsive: true });
+  Plotly.react("tension", [
+    { x: s.dates, y: s.tension, type: "scatter", mode: "lines", name: "напряжение",
+      fill: "tozeroy", fillcolor: "rgba(232,148,58,0.18)", line: { color: "#e8943a", width: 1.4 } }
+  ], Object.assign({
+    title: "Напряжение",
+    yaxis: Object.assign({}, axisStyle, { range: [0, 1] })
+  }, shared), { displaylogo: false, responsive: true });
+  document.getElementById("note").textContent = s.cp.length
+    ? ("Найденные точки: " + s.cp.join(", "))
+    : "Детектор не поставил точек на этом ряду.";
+  document.getElementById("opinion").textContent = opinionText;
+}
+const box = document.getElementById("series");
+SERIES.forEach(s => {
+  const b = document.createElement("button");
+  b.textContent = s.id;
+  b.dataset.id = s.id;
+  b.onclick = () => show(s.id);
+  box.appendChild(b);
+});
+const test = OPINION.test || {};
+const base = OPINION.baseline_majority_known_bin || {};
+if (test.exact_bin_hit != null) {
+  const pct = (x) => Math.round(x * 1000) / 10;
+  document.getElementById("tension-score").textContent =
+    "На днях после 2023 года, где точка была в пределах 180 дней, сеть попала в пятидневку в " +
+    pct(test.exact_bin_hit) + "% случаев. Константа — в " + pct(base.exact_bin_hit) +
+    "%. Медиана ошибки " + test.medae_days + " дней против " + base.medae_days + " у константы.";
+}
+show(SERIES[0].id);
+</script>
+</body>
+</html>
