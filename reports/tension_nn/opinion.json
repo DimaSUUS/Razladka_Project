@@ -1,0 +1,134 @@
+{
+  "test": {
+    "n_known": 8476,
+    "exact_bin_hit": 0.002241623407267579,
+    "medae_days": 118.5
+  },
+  "baseline_majority_known_bin": {
+    "n_known": 8476,
+    "exact_bin_hit": 0.05014157621519585,
+    "medae_days": 60.0
+  },
+  "series": {
+    "AAPL": {
+      "as_of": "2026-11-17",
+      "named": false,
+      "confidence": 0.5580615997314453
+    },
+    "BTC-USD": {
+      "as_of": "2026-11-18",
+      "named": false,
+      "confidence": 0.4541337192058563
+    },
+    "CNY_RUB": {
+      "as_of": "2026-11-18",
+      "named": false,
+      "confidence": 0.5269598364830017
+    },
+    "EUR_CNY": {
+      "as_of": "2026-11-18",
+      "named": false,
+      "confidence": 0.5504172444343567
+    },
+    "EUR_RUB": {
+      "as_of": "2026-11-18",
+      "named": false,
+      "confidence": 0.558208167552948
+    },
+    "EUR_USD": {
+      "as_of": "2026-11-18",
+      "named": false,
+      "confidence": 0.5265782475471497
+    },
+    "SPY": {
+      "as_of": "2026-11-17",
+      "named": false,
+      "confidence": 0.4625779092311859
+    },
+    "TLT": {
+      "as_of": "2026-12-04",
+      "named": false,
+      "confidence": 0.5059873461723328
+    },
+    "USD_CNY": {
+      "as_of": "2026-11-18",
+      "named": false,
+      "confidence": 0.5185842514038086
+    },
+    "USD_RUB": {
+      "as_of": "2026-11-18",
+      "named": false,
+      "confidence": 0.5269598364830017
+    },
+    "USO": {
+      "as_of": "2026-12-04",
+      "named": false,
+      "confidence": 0.5139144062995911
+    },
+    "AUDUSD": {
+      "as_of": "2026-12-07",
+      "named": false,
+      "confidence": 0.5380719304084778
+    },
+    "EURUSD": {
+      "as_of": "2026-12-06",
+      "named": false,
+      "confidence": 0.4484468996524811
+    },
+    "GBPUSD": {
+      "as_of": "2026-12-06",
+      "named": false,
+      "confidence": 0.4769941568374634
+    },
+    "USDBRL": {
+      "as_of": "2026-12-06",
+      "named": false,
+      "confidence": 0.5750095248222351
+    },
+    "USDCAD": {
+      "as_of": "2026-12-07",
+      "named": false,
+      "confidence": 0.5138108134269714
+    },
+    "USDCHF": {
+      "as_of": "2026-12-07",
+      "named": false,
+      "confidence": 0.5516121983528137
+    },
+    "USDINR": {
+      "as_of": "2026-12-06",
+      "named": false,
+      "confidence": 0.5086636543273926
+    },
+    "USDJPY": {
+      "as_of": "2026-12-06",
+      "named": false,
+      "confidence": 0.6051337718963623
+    },
+    "USDMXN": {
+      "as_of": "2026-12-07",
+      "named": false,
+      "confidence": 0.2181251496076584
+    },
+    "USDNOK": {
+      "as_of": "2026-12-07",
+      "named": false,
+      "confidence": 0.5829446911811829
+    },
+    "USDSEK": {
+      "as_of": "2026-12-07",
+      "named": false,
+      "confidence": 0.4916606545448303
+    },
+    "USDTRY": {
+      "as_of": "2026-12-07",
+      "named": false,
+      "confidence": 0.3649633526802063
+    },
+    "USDZAR": {
+      "as_of": "2026-12-07",
+      "named": false,
+      "confidence": 0.5309670567512512
+    }
+  }
+}
