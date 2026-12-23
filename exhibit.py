@@ -19,6 +19,33 @@ OUT = config.REPORTS_DIR / "view" / "index.html"
 OPINION_PATH = config.REPORTS_DIR / "tension_nn" / "opinion.json"
 SKIP = {"synth_mu_shift", "synth_sigma_shift", "synth_random_walk"}
 
+MARKET = {
+    "USD_RUB": "доллар к рублю",
+    "EUR_RUB": "евро к рублю",
+    "CNY_RUB": "юань к рублю",
+    "EUR_USD": "евро к доллару",
+    "EURUSD": "евро к доллару",
+    "USD_CNY": "доллар к юаню",
+    "EUR_CNY": "евро к юаню",
+    "AUDUSD": "австралийский доллар к доллару",
+    "GBPUSD": "фунт стерлингов к доллару",
+    "USDCAD": "доллар к канадскому доллару",
+    "USDCHF": "доллар к швейцарскому франку",
+    "USDJPY": "доллар к иене",
+    "USDBRL": "доллар к бразильскому реалу",
+    "USDINR": "доллар к индийской рупии",
+    "USDMXN": "доллар к мексиканскому песо",
+    "USDNOK": "доллар к норвежской кроне",
+    "USDSEK": "доллар к шведской кроне",
+    "USDTRY": "доллар к турецкой лире",
+    "USDZAR": "доллар к южноафриканскому рэнду",
+    "BTC-USD": "биткоин к доллару",
+    "AAPL": "акции Apple",
+    "SPY": "фонд акций S&P 500",
+    "TLT": "долгосрочные облигации США",
+    "USO": "нефть",
+}
+
 BIN = 5
 HORIZON = 180
 N_BINS = HORIZON // BIN
@@ -47,6 +74,7 @@ def _pack(series_id: str, price: pd.Series, cp_dates: list[str]) -> dict:
     marks = [d for d in dates if d in set(cp_dates)]
     return {
         "id": series_id,
+        "label": MARKET.get(series_id, series_id),
         "dates": dates,
         "value": [round(float(v), 4) for v in price.to_numpy(float)],
         "tension": [None if not np.isfinite(v) else round(float(v), 3) for v in line.to_numpy(float)],
